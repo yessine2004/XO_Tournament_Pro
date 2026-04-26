@@ -1,3 +1,0 @@
-com.example.xotournament.test
-style WhiteBackgroundDialogTheme
-style WhiteBackgroundTheme
