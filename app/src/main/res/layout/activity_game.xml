@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@color/background">
+
+    <!-- Header: Partie + Timer + Quitter -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/partieLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Partie 1 / 5"
+                android:textSize="13sp"
+                android:textColor="@color/x_color"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/modeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2 Joueurs • 3×3"
+                android:textSize="10sp"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Timer badge -->
+        <TextView
+            android:id="@+id/timerTV"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:text=""
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/x_color"
+            android:gravity="center"
+            android:background="@color/card_background"
+            android:visibility="gone"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Undo button -->
+        <Button
+            android:id="@+id/undoBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="↩ UNDO"
+            android:textSize="10sp"
+            android:textColor="@color/accent_gold"
+            android:background="@color/card_background"
+            android:enabled="false"
+            android:alpha="0.4"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:layout_marginEnd="6dp" />
+
+        <!-- Quit button -->
+        <Button
+            android:id="@+id/quitBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="✕ QUITTER"
+            android:textSize="10sp"
+            android:textColor="@color/o_color"
+            android:background="@color/card_background"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp" />
+    </LinearLayout>
+
+    <!-- Score Board -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/card_background"
+        android:padding="12dp"
+        android:layout_marginBottom="10dp">
+
+        <!-- Score X -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/player1Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JOUEUR X"
+                android:textSize="10sp"
+                android:textColor="@color/x_color"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/scoreX"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/x_color" />
+        </LinearLayout>
+
+        <!-- Score Nuls -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NULS"
+                android:textSize="10sp"
+                android:textColor="@color/text_secondary" />
+
+            <TextView
+                android:id="@+id/scoreNull"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/accent_gold" />
+        </LinearLayout>
+
+        <!-- Score O -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/player2Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JOUEUR O"
+                android:textSize="10sp"
+                android:textColor="@color/o_color"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/scoreO"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/o_color" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Turn Indicator -->
+    <TextView
+        android:id="@+id/turnIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tour: Joueur X"
+        android:textSize="15sp"
+        android:textColor="@color/text_secondary"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="10dp"
+        android:padding="10dp"
+        android:background="@color/card_background" />
+
+    <!-- Game Board -->
+    <GridLayout
+        android:id="@+id/boardGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:alignmentMode="alignMargins"
+        android:columnOrderPreserved="false"
+        android:layout_gravity="center"
+        android:padding="4dp" />
+
+</LinearLayout>

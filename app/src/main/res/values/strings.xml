@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XO Tournament Pro</string>
+    <string name="start_game">⚔️ COMMENCER LE TOURNOI</string>
+    <string name="mode_2p">👥 2 JOUEURS</string>
+    <string name="mode_ai">🤖 VS IA</string>
+    <string name="history">📋 HISTORIQUE</string>
+    <string name="rules">📖 RÈGLES</string>
+    <string name="stats">📊 STATISTIQUES</string>
+    <string name="undo">↩ UNDO</string>
+    <string name="quit">✕ QUITTER</string>
+    <string name="no_history">Aucun tournoi enregistré</string>
+</resources>
